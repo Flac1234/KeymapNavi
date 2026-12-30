@@ -1,0 +1,14 @@
+<DataGrid x:Class="KeymapNavi.KeyboardGrid"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ AutomationProperties.Name="接続機器一覧" AutoGenerateColumns="False" IsReadOnly="True"
+ KeyboardNavigation.TabNavigation="Once" SelectionMode="Single" HeadersVisibility="Column" CanUserReorderColumns="False"
+ CanUserSortColumns="False" GridLinesVisibility="Horizontal" MinRowHeight="36" ColumnHeaderHeight="36">
+ <DataGrid.Columns>
+  <DataGridTextColumn Header="バッテリー残量" Binding="{Binding Battery}" Width="128"/>
+  <DataGridTextColumn Header="機種名" Binding="{Binding Name}" Width="*" MinWidth="160"/>
+  <DataGridTextColumn Header="ファームウェアバージョン" Binding="{Binding Firmware}" Width="208"/>
+  <DataGridTextColumn Header="接続方式" Binding="{Binding Connection}" Width="154"/>
+ </DataGrid.Columns>
+</DataGrid>
+

@@ -1,0 +1,16 @@
+<Window x:Class="KeymapNavi.AddKeyboard"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:k="clr-namespace:KeymapNavi"
+ Title="機器追加" Width="800" Height="400" MinWidth="620" MinHeight="260"
+ WindowStartupLocation="CenterOwner" FontSize="15" Language="ja-JP">
+ <DockPanel Margin="16">
+  <TextBlock DockPanel.Dock="Top" x:Name="Hint" TextWrapping="Wrap" Margin="0,0,0,12"/>
+  <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+   <Button x:Name="Accept" TabIndex="1" Content="追加" IsDefault="True" Click="Confirm" Width="108" Height="38"/>
+   <Button TabIndex="2" Content="キャンセル" IsCancel="True" Margin="10,0,0,0" Width="108"/>
+  </StackPanel>
+  <k:KeyboardGrid x:Name="Candidates" TabIndex="0" AutomationProperties.Name="追加可能なキーボード"/>
+ </DockPanel>
+</Window>
+

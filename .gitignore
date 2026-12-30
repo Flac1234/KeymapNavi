@@ -1,0 +1,17 @@
+# Visual Studio のキャッシュとユーザー別設定
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# .NET のビルド生成物とデバッグ情報
+[Bb]in/
+[Oo]bj/
+*.pdb
+*_wpftmp.csproj
+
+# Visual Studio のテスト結果
+TestResults/
+*.trx

@@ -1,0 +1,18 @@
+<Window x:Class="KeymapNavi.Reset.ResetWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="初期化の範囲を選択" Language="ja-JP" FontSize="15"
+ WindowStartupLocation="CenterOwner" SizeToContent="WidthAndHeight" ResizeMode="NoResize"
+ FocusManager.FocusedElement="{Binding ElementName=Full}">
+ <StackPanel Margin="16">
+  <StackPanel.Resources>
+   <Style TargetType="Button">
+    <Setter Property="Margin" Value="4"/>
+    <Setter Property="Padding" Value="15,9"/>
+   </Style>
+  </StackPanel.Resources>
+  <Button x:Name="Full" Content="本体全体の初期化（本体で操作）" Click="Choose"/>
+  <Button Content="キー割り当てとマクロのみの初期化（自動）" Click="Choose"/>
+  <Button Content="キャンセル" IsCancel="True"/>
+ </StackPanel>
+</Window>

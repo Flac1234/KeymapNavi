@@ -1,0 +1,68 @@
+<Window x:Class="KeymapNavi.Macro.MacroWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Language="ja-JP" FontSize="16" Width="660" Height="650" MinWidth="490" MinHeight="560"
+ WindowStartupLocation="CenterOwner">
+ <Window.Resources>
+  <Style TargetType="Button"><Setter Property="Margin" Value="4"/><Setter Property="Padding" Value="8,5"/></Style>
+ </Window.Resources>
+ <TabControl x:Name="Pages" Margin="12">
+ <TabItem Header="マクロ">
+ <Grid Margin="10">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel>
+   <Label Target="{Binding ElementName=Slot}">マクロ番号</Label>
+   <ComboBox x:Name="Slot" AutomationProperties.Name="マクロ番号"/>
+   <TextBlock TextWrapping="Wrap" Margin="4">操作を選び、末尾に追加してください。待機は 0.001～9.999 秒です。</TextBlock>
+   <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <ComboBox x:Name="Mode" Width="110" AutomationProperties.Name="操作"/>
+    <ComboBox Grid.Column="1" x:Name="KeyList" AutomationProperties.Name="入力キー"/>
+    <TextBox Grid.Column="1" x:Name="Delay" Text="0.1" Visibility="Collapsed" AutomationProperties.Name="待機時間、秒"/>
+   </Grid>
+   <GroupBox x:Name="ModifiersBox" Header="同時押し（単押しで末尾に追加）">
+    <UniformGrid x:Name="Modifiers" Rows="1" Margin="4">
+     <CheckBox Content="Ctrl"/>
+     <CheckBox Content="Shift"/>
+     <CheckBox Content="Alt"/>
+     <CheckBox Content="Windows"/>
+    </UniformGrid>
+   </GroupBox>
+   <UniformGrid Rows="1">
+    <Button Content="末尾に追加" Click="Append"/>
+    <Button Content="入力追加" Click="RecordInput" AutomationProperties.HelpText="キー操作を記録し、Esc を押しながら Enter で実行順の末尾に追加します。"/>
+   </UniformGrid>
+   <Label Target="{Binding ElementName=Steps}">実行順</Label>
+  </StackPanel>
+  <ListBox Grid.Row="1" x:Name="Steps" AutomationProperties.Name="実行順"/>
+  <StackPanel Grid.Row="2">
+   <UniformGrid Rows="1">
+    <Button Content="上へ" Click="Move" Tag="-1"/>
+    <Button Content="下へ" Click="Move" Tag="1"/>
+    <Button Content="操作を削除" Click="Move" Tag="0"/>
+   </UniformGrid>
+   <UniformGrid Rows="1">
+    <Button Content="保存" Click="Save"/>
+    <Button Content="マクロを削除" Click="Delete"/>
+    <Button Content="閉じる" IsCancel="True"/>
+   </UniformGrid>
+  </StackPanel>
+ </Grid>
+ </TabItem>
+ <TabItem Header="キー">
+  <StackPanel Margin="12">
+   <Label Target="{Binding ElementName=TargetSlot}">マクロ選択</Label>
+   <ComboBox x:Name="TargetSlot" AutomationProperties.Name="マクロ選択"/>
+   <Label Margin="0,14,0,0" Target="{Binding ElementName=Shortcut}">キー割り当て</Label>
+   <TextBox x:Name="Shortcut" IsReadOnly="True" Padding="6" TextWrapping="Wrap"
+    AutomationProperties.Name="キー割り当て" AutomationProperties.LiveSetting="Polite"
+    AutomationProperties.HelpText="対象のキーボードで単独キーまたは Fn とキーを押します。Tab で移動します。"/>
+   <TextBlock Margin="4,8" TextWrapping="Wrap">対象のキーボードでキーを押してください。Fn と一緒に押すと Fn 層に設定します。Tab で移動します。既存のマクロやシステム操作が実行される場合があります。</TextBlock>
+   <UniformGrid Rows="1">
+    <Button x:Name="ApplyKey" Content="設定" Click="Assign"/>
+    <Button x:Name="ClearKey" Content="解除" Click="Unassign"/>
+   </UniformGrid>
+  </StackPanel>
+ </TabItem>
+ </TabControl>
+</Window>
